@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>dy STORE — التقييم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#F5C842;
+  --gold2:#c9991a;
+  --disc:#5865F2;
+  --bg:#08080f;
+  --s1:#0f0f1a;
+  --s2:#161625;
+  --s3:#1e1e30;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --text:#eeeeff;
+  --muted:#6b6b8e;
+  --green:#2ecc71;
+  --red:#e74c3c;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── BG EFFECTS ── */
+.bg-fx{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 25%, rgba(88,101,242,.13) 0%,transparent 65%),
+    radial-gradient(ellipse 45% 35% at 85% 75%, rgba(245,200,66,.09) 0%,transparent 60%);
+}
+.bg-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ── HEADER ── */
+header{
+  position:relative;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,8,15,.8);
+  backdrop-filter:blur(16px);
+}
+.logo{
+  display:flex;align-items:center;gap:.65rem;
+  font-family:'Syne',sans-serif;font-size:1.15rem;letter-spacing:.04em;
+}
+.logo-box{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--disc),#9b59b6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;color:#fff;
+}
+.logo span{color:var(--gold)}
+
+/* lang */
+.lang-switcher{display:flex;gap:.4rem}
+.lang-btn{
+  background:var(--s2);border:1px solid var(--border2);
+  color:var(--muted);padding:.3rem .75rem;border-radius:8px;
+  font-family:'Tajawal',sans-serif;font-size:.82rem;cursor:pointer;
+  transition:all .2s;
+}
+.lang-btn.on{background:var(--disc);border-color:var(--disc);color:#fff}
+
+/* ── MAIN ── */
+main{
+  position:relative;z-index:5;
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:2rem 1rem;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;width:100%;max-width:500px;animation:fadeUp .5s ease both}
+.screen.active{display:block}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pop{
+  0%{transform:scale(.4);opacity:0}
+  70%{transform:scale(1.15)}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(88,101,242,.5)}
+  50%{box-shadow:0 0 0 12px rgba(88,101,242,0)}
+}
+
+/* ══ LOGIN SCREEN ══ */
+#s-login{text-align:center}
+.hero-ring{
+  width:96px;height:96px;margin:0 auto 1.8rem;
+  border-radius:28px;
+  background:linear-gradient(135deg,var(--disc) 0%,#9b59b6 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.6rem;
+  box-shadow:0 0 0 1px rgba(88,101,242,.4), 0 20px 60px rgba(88,101,242,.3);
+  animation:pulse 3s ease-in-out infinite;
+}
+.login-title{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  line-height:1.15;margin-bottom:.6rem;
+}
+.login-title em{color:var(--gold);font-style:normal}
+.login-sub{color:var(--muted);font-size:.95rem;margin-bottom:2.2rem;line-height:1.6}
+
+.btn-discord{
+  display:inline-flex;align-items:center;gap:.75rem;
+  background:var(--disc);color:#fff;
+  padding:.85rem 2rem;border-radius:14px;
+  font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;
+  text-decoration:none;border:none;cursor:pointer;
+  box-shadow:0 6px 28px rgba(88,101,242,.45);
+  transition:all .25s;
+}
+.btn-discord:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(88,101,242,.6)}
+.btn-discord svg{width:22px;height:22px;flex-shrink:0}
+
+.badges{
+  display:flex;flex-wrap:wrap;gap:.6rem;
+  justify-content:center;margin-top:2rem;
+}
+.badge{
+  display:flex;align-items:center;gap:.35rem;
+  background:var(--s2);border:1px solid var(--border2);
+  padding:.3rem .8rem;border-radius:20px;
+  font-size:.78rem;color:var(--muted);
+}
+.badge i{color:var(--green)}
+
+/* ══ LOADING SCREEN ══ */
+#s-loading{text-align:center;padding:3rem 0}
+.spinner{
+  width:48px;height:48px;margin:0 auto 1.2rem;
+  border:3px solid var(--s3);border-top-color:var(--disc);
+  border-radius:50%;animation:spin .75s linear infinite;
+}
+.loading-txt{color:var(--muted)}
+
+/* ══ REVIEW SCREEN ══ */
+.user-card{
+  display:flex;align-items:center;gap:.9rem;
+  background:var(--s1);border:1px solid var(--border2);
+  border-radius:var(--r);padding:.9rem 1.1rem;margin-bottom:1rem;
+}
+.u-avatar{
+  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--disc);flex-shrink:0;
+  background:var(--disc);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1rem;
+}
+.u-avatar img{width:100%;height:100%;object-fit:cover}
+.u-name{font-weight:700;font-size:.95rem}
+.u-role{
+  font-size:.75rem;color:var(--green);
+  display:flex;align-items:center;gap:.25rem;margin-top:.1rem;
+}
+
+/* card */
+.card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.5rem;margin-bottom:.8rem;
+}
+.card-label{
+  font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--muted);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.4rem;
+}
+
+/* stars */
+.stars-row{
+  display:flex;gap:.45rem;justify-content:center;
+  margin-bottom:.4rem;
+}
+.star{
+  font-size:2.2rem;cursor:pointer;
+  transition:transform .15s,filter .15s;
+  filter:grayscale(1) brightness(.35);
+  user-select:none;line-height:1;
+}
+.star.lit{filter:none;transform:scale(1.18)}
+.star-hint{text-align:center;font-size:.82rem;color:var(--muted);min-height:1.1em}
+
+/* input */
+.field{margin-bottom:1rem}
+.field label{
+  display:block;font-size:.88rem;font-weight:600;
+  margin-bottom:.45rem;
+}
+.inp{
+  width:100%;background:var(--s2);
+  border:1.5px solid var(--border2);color:var(--text);
+  border-radius:10px;padding:.7rem 1rem;
+  font-family:'Tajawal',sans-serif;font-size:.92rem;
+  outline:none;transition:border-color .2s;
+}
+.inp:focus{border-color:var(--disc)}
+.inp::placeholder{color:var(--muted)}
+textarea.inp{resize:none;height:80px}
+
+/* submit btn */
+.btn-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--disc) 0%,#7b68ee 100%);
+  color:#fff;border:none;
+  padding:.95rem;border-radius:14px;
+  font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;
+  cursor:pointer;transition:all .25s;
+  box-shadow:0 4px 22px rgba(88,101,242,.38);
+  display:flex;align-items:center;justify-content:center;gap:.55rem;
+}
+.btn-submit:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(88,101,242,.55);
+}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ══ SUCCESS SCREEN ══ */
+#s-success{text-align:center;padding:2rem 0}
+.success-emoji{font-size:4.5rem;animation:pop .5s ease both .1s}
+#s-success h2{font-family:'Syne',sans-serif;font-size:1.8rem;margin:1rem 0 .5rem}
+#s-success p{color:var(--muted);line-height:1.6}
+.review-preview{
+  background:var(--s1);border:1px solid var(--border2);
+  border-radius:var(--r);padding:1.2rem 1.4rem;
+  margin-top:1.5rem;text-align:right;
+}
+.review-preview .rline{font-size:.9rem;margin-bottom:.4rem;line-height:1.5}
+.review-preview .rline strong{color:var(--gold)}
+
+/* ══ NO ROLE SCREEN ══ */
+#s-norole{text-align:center;padding:2rem 0}
+.norole-card{
+  background:rgba(231,76,60,.07);border:1px solid rgba(231,76,60,.22);
+  border-radius:var(--r);padding:2rem 1.5rem;
+}
+.norole-card .big-emoji{font-size:3rem;margin-bottom:1rem}
+.norole-card h2{color:var(--red);margin-bottom:.6rem}
+.norole-card p{color:var(--muted);line-height:1.65;font-size:.9rem}
+.norole-card strong{color:var(--text)}
+
+/* responsive */
+@media(max-width:480px){
+  header{padding:.9rem 1rem}
+  .login-title{font-size:1.6rem}
+  .star{font-size:1.9rem}
+  .card{padding:1.1rem}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-box">R</div>
+    PS <span>STORE</span>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn on" onclick="setLang('ar')">ع</button>
+    <button class="lang-btn"   onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ① LOGIN -->
+  <div class="screen active" id="s-login">
+    <div class="hero-ring">⭐</div>
+    <h1 class="login-title" id="lt">قيّم تجربتك مع <em>dy STORE</em></h1>
+    <p class="login-sub" id="ls">سجّل دخولك عبر Discord — سنتحقق تلقائياً من أنك عميل</p>
+    <a id="login-link" href="#" class="btn-discord">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" fill="currentColor">
+        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+      </svg>
+      <span id="lb-txt">تسجيل الدخول بـ Discord</span>
+    </a>
+    <div class="badges">
+      <div class="badge"><i>✓</i><span id="b1">آمن تماماً</span></div>
+      <div class="badge"><i>✓</i><span id="b2">للعملاء فقط</span></div>
+      <div class="badge"><i>✓</i><span id="b3">يُرسل للسيرفر مباشرة</span></div>
+    </div>
+  </div>
+
+  <!-- ② LOADING -->
+  <div class="screen" id="s-loading">
+    <div class="spinner"></div>
+    <p class="loading-txt" id="load-txt">جاري التحقق من حسابك...</p>
+  </div>
+
+  <!-- ③ REVIEW FORM -->
+  <div class="screen" id="s-review">
+
+    <div class="user-card">
+      <div class="u-avatar" id="u-av">?</div>
+      <div>
+        <div class="u-name" id="u-nm">—</div>
+        <div class="u-role">✓ <span id="role-lbl">عميل موثق</span></div>
+      </div>
+    </div>
+
+    <!-- نجوم -->
+    <div class="card">
+      <div class="card-label">⭐ <span id="cl-stars">التقييم العام</span></div>
+      <div class="stars-row" id="stars-row">
+        <span class="star" data-v="5">⭐</span>
+        <span class="star" data-v="4">⭐</span>
+        <span class="star" data-v="3">⭐</span>
+        <span class="star" data-v="2">⭐</span>
+        <span class="star" data-v="1">⭐</span>
+      </div>
+      <div class="star-hint" id="star-hint"></div>
+    </div>
+
+    <!-- بيانات التقييم -->
+    <div class="card">
+      <div class="card-label">📋 <span id="cl-info">بيانات التقييم</span></div>
+
+      <div class="field">
+        <label id="lbl-product">المنتج</label>
+        <input class="inp" id="inp-product" type="text" placeholder="اسم المنتج الذي اشتريته" autocomplete="off"/>
+      </div>
+
+      <div class="field">
+        <label id="lbl-comment">تعليق (اختياري)</label>
+        <textarea class="inp" id="inp-comment" placeholder="شاركنا رأيك..."></textarea>
+      </div>
+    </div>
+
+    <button class="btn-submit" id="btn-send" onclick="submitReview()" disabled>
+      <span>📨</span><span id="send-txt">إرسال التقييم</span>
+    </button>
+
+  </div>
+
+  <!-- ④ SUCCESS -->
+  <div class="screen" id="s-success">
+    <div class="success-emoji">🎉</div>
+    <h2 id="suc-h">تم إرسال تقييمك!</h2>
+    <p id="suc-p">وصل تقييمك للسيرفر وتم منشنتك في القناة</p>
+    <div class="review-preview" id="preview-box"></div>
+  </div>
+
+  <!-- ⑤ NO ROLE -->
+  <div class="screen" id="s-norole">
+    <div class="norole-card">
+      <div class="big-emoji">🚫</div>
+      <h2 id="nr-h">غير مصرح</h2>
+      <p id="nr-p">عذراً، خاصية التقييم متاحة للعملاء فقط.<br>يجب أن يكون لديك رول <strong>عميل</strong> في سيرفرنا على Discord.</p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ══ CONFIG ══
+const BACKEND = '';          // فارغ = نفس الدومين
+const CLIENT_ID = '1482746795925835806';  // ← ضع Client ID هنا
+const REDIRECT  = window.location.origin + '/callback';
+
+// ══ LANG ══
+const T = {
+  ar:{
+    lt:'قيّم تجربتك مع <em>dy STORE</em>',
+    ls:'سجّل دخولك عبر Discord — سنتحقق تلقائياً من أنك عميل',
+    lb:'تسجيل الدخول بـ Discord',
+    b1:'آمن تماماً',b2:'للعملاء فقط',b3:'يُرسل للسيرفر مباشرة',
+    load:'جاري التحقق من حسابك...',
+    role:'عميل موثق',
+    clStars:'التقييم العام',clInfo:'بيانات التقييم',
+    lblProd:'المنتج',phProd:'اسم المنتج الذي اشتريته',
+    lblCmt:'تعليق (اختياري)',phCmt:'شاركنا رأيك...',
+    send:'إرسال التقييم',sending:'جاري الإرسال...',
+    sucH:'تم إرسال تقييمك!',sucP:'وصل تقييمك للسيرفر وتم منشنتك في القناة',
+    nrH:'غير مصرح',nrP:'عذراً، خاصية التقييم متاحة للعملاء فقط.<br>يجب أن يكون لديك رول <strong>عميل</strong> في سيرفرنا على Discord.',
+    hints:['','سيء جداً 😞','ضعيف 😐','مقبول 😊','جيد جداً 👍','رائع! 🔥'],
+    pv:['الشخص','المنتج','التقييم'],
+  },
+  en:{
+    lt:'Rate your experience with <em>PS STORE</em>',
+    ls:'Login with Discord — we\'ll verify your customer status automatically',
+    lb:'Login with Discord',
+    b1:'100% Secure',b2:'Customers Only',b3:'Sent directly to server',
+    load:'Verifying your account...',
+    role:'Verified Customer',
+    clStars:'Overall Rating',clInfo:'Review Details',
+    lblProd:'Product',phProd:'Name of the product you purchased',
+    lblCmt:'Comment (optional)',phCmt:'Share your thoughts...',
+    send:'Submit Review',sending:'Sending...',
+    sucH:'Review Submitted!',sucP:'Your review was sent to the server and you were mentioned',
+    nrH:'Access Denied',nrP:'Sorry, reviews are for customers only.<br>You need the <strong>Customer</strong> role in our Discord server.',
+    hints:['','Very Bad 😞','Poor 😐','Okay 😊','Great 👍','Amazing! 🔥'],
+    pv:['Person','Product','Rating'],
+  },
+};
+let lang = 'ar';
+
+function setLang(l){
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.textContent.trim()===(l==='ar'?'ع':'EN')));
+  document.documentElement.lang = l;
+  document.documentElement.dir  = l==='ar'?'rtl':'ltr';
+  const L=T[l];
+  document.getElementById('lt').innerHTML = L.lt;
+  document.getElementById('ls').textContent = L.ls;
+  document.getElementById('lb-txt').textContent = L.lb;
+  document.getElementById('b1').textContent = L.b1;
+  document.getElementById('b2').textContent = L.b2;
+  document.getElementById('b3').textContent = L.b3;
+  document.getElementById('load-txt').textContent = L.load;
+  document.getElementById('role-lbl').textContent = L.role;
+  document.getElementById('cl-stars').textContent = L.clStars;
+  document.getElementById('cl-info').textContent  = L.clInfo;
+  document.getElementById('lbl-product').textContent = L.lblProd;
+  document.getElementById('inp-product').placeholder = L.phProd;
+  document.getElementById('lbl-comment').textContent = L.lblCmt;
+  document.getElementById('inp-comment').placeholder = L.phCmt;
+  document.getElementById('send-txt').textContent = L.send;
+  document.getElementById('suc-h').textContent = L.sucH;
+  document.getElementById('suc-p').textContent = L.sucP;
+  document.getElementById('nr-h').textContent  = L.nrH;
+  document.getElementById('nr-p').innerHTML    = L.nrP;
+  updateHint();
+}
+
+// ══ DISCORD OAUTH LINK ══
+document.getElementById('login-link').href =
+  `https://discord.com/api/oauth2/authorize`+
+  `?client_id=${CLIENT_ID}`+
+  `&redirect_uri=${encodeURIComponent(REDIRECT)}`+
+  `&response_type=code`+
+  `&scope=identify`;
+
+// ══ SCREEN MANAGER ══
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.toggle('active', s.id===id);
+  });
+}
+
+// ══ STARS ══
+let stars = 0;
+const starsRow = document.getElementById('stars-row');
+
+starsRow.addEventListener('click', e=>{
+  const s = e.target.closest('.star');
+  if(!s) return;
+  stars = +s.dataset.v;
+  renderStars(stars);
+  updateHint();
+  checkReady();
+});
+starsRow.addEventListener('mouseover', e=>{
+  const s = e.target.closest('.star');
+  if(s) renderStars(+s.dataset.v, true);
+});
+starsRow.addEventListener('mouseleave', ()=> renderStars(stars));
+
+function renderStars(v, hover=false){
+  document.querySelectorAll('.star').forEach(s=>{
+    const active = +s.dataset.v <= v;
+    if(hover){
+      s.classList.toggle('lit', active);
+    } else {
+      s.classList.toggle('lit', active);
+    }
+  });
+}
+function updateHint(){
+  document.getElementById('star-hint').textContent = stars ? T[lang].hints[stars] : '';
+}
+
+// ══ PRODUCT INPUT ══
+document.getElementById('inp-product').addEventListener('input', checkReady);
+
+function checkReady(){
+  const ok = stars > 0 && document.getElementById('inp-product').value.trim();
+  document.getElementById('btn-send').disabled = !ok;
+}
+
+// ══ USER DATA ══
+let _user = null;
+
+// ══ CALLBACK HANDLER ══
+async function handleCallback(){
+  const params = new URLSearchParams(window.location.search);
+  const code   = params.get('code');
+  if(!code){ show('s-login'); return; }
+
+  history.replaceState({},document.title, window.location.pathname);
+  show('s-loading');
+
+  try{
+    const res  = await fetch(`${BACKEND}/api/auth`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({code}),
+    });
+    const data = await res.json();
+
+    if(!data.hasRole){ show('s-norole'); return; }
+
+    _user = data;
+
+    // Set avatar
+    const av = document.getElementById('u-av');
+    if(data.avatar){
+      av.innerHTML = `<img src="${data.avatar}" alt="">`;
+    } else {
+      av.textContent = (data.username||'?')[0].toUpperCase();
+    }
+    document.getElementById('u-nm').textContent = data.username || 'User';
+
+    show('s-review');
+
+  } catch(e){
+    console.error(e);
+    show('s-login');
+  }
+}
+
+// ══ SUBMIT ══
+async function submitReview(){
+  if(!_user) return;
+  const product = document.getElementById('inp-product').value.trim();
+  const comment = document.getElementById('inp-comment').value.trim();
+
+  const btn = document.getElementById('btn-send');
+  btn.disabled = true;
+  btn.querySelector('span:last-child').textContent = T[lang].sending;
+
+  try{
+    await fetch(`${BACKEND}/api/review`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        userId:      _user.userId,
+        username:    _user.username,
+        avatar:      _user.avatar,
+        product,
+        rating:      stars,
+        comment,
+        accessToken: _user.accessToken,
+      }),
+    });
+
+    // Build preview
+    const pv = T[lang].pv;
+    const starStr = '⭐'.repeat(stars) + '☆'.repeat(5-stars);
+    document.getElementById('preview-box').innerHTML = `
+      <div class="rline"><strong>${pv[0]} :</strong> ${_user.username}</div>
+      <div class="rline"><strong>${pv[1]} :</strong> ${product}</div>
+      <div class="rline"><strong>${pv[2]} :</strong> ${starStr} ${stars}/5</div>
+      ${comment?`<div class="rline"><strong>💬 :</strong> ${comment}</div>`:''}
+    `;
+    show('s-success');
+
+  } catch(e){
+    console.error(e);
+    btn.disabled = false;
+    btn.querySelector('span:last-child').textContent = T[lang].send;
+  }
+}
+
+// ══ INIT ══
+handleCallback();
+</script>
+</body>
+</html>
